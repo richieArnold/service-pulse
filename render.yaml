@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: servicepulse
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start:prod
+    healthCheckPath: /api/health
+    autoDeployTrigger: "off"

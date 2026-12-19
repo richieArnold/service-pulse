@@ -1,4 +1,4 @@
-﻿# ServicePulse
+# ServicePulse
 
 A morning operations dashboard for comparing eight services across October 1–30, 2026. Start with the highest-ranked deterioration, narrow the service and date range, then check daily traffic, error trends and spending.
 
@@ -10,7 +10,22 @@ After installation
 
 - `npm run dev` runs Vite and Express together without the installation check.
 - `npm test` compiles the server and runs Jest fixtures and an October dataset smoke test.
-- `npm run build` compiles server TypeScript to dist, type-checks the client and bundles it to client/dist. Deployment requires routing /api to Express.
+- `npm run build` compiles server TypeScript to dist, type-checks the client and bundles it to client/dist.
+
+## Deploy on Render
+
+Create one Node.js Web Service using the Free instance type. Leave Root Directory blank so the build runs at the repository root. Alternatively, use the included render.yaml Blueprint. Automatic deploys are disabled in the Blueprint.
+
+| Setting | Value |
+| --- | --- |
+| Build Command | `npm ci --include=dev && npm run build` |
+| Start Command | `npm run start:prod` |
+| Health Check Path | `/api/health` |
+| Required user variables | None |
+
+Render supplies PORT. The .node-version file pins Node.js. Build tools are development dependencies, so keep --include=dev in the install command. The production command runs compiled JavaScript with the --production flag to select single-server mode. Express binds to 0.0.0.0, handles /api first, serves client/dist and returns index.html for HTML navigation. Keep service-usage.json at the repository root alongside both output directories.
+
+To preview locally after installing dependencies, run `npm run build` then `npm run start:prod`. Stop the development server first if port 3000 is occupied. Open http://localhost:3000 and check /api/health. The service has no authentication, so deploying publicly exposes the dashboard and cleaned usage records.
 
 ## Data flow and HTTP API
 

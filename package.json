@@ -6,7 +6,8 @@
     "start": "npm run dev",
     "dev": "concurrently -k \"tsx watch server/index.ts\" \"vite client\"",
     "test": "tsc -p server && jest --runInBand --testMatch **/dist/*.test.js",
-    "build": "tsc -p server && tsc --noEmit && vite build client"
+    "build": "tsc -p server && tsc --noEmit && vite build client",
+    "start:prod": "node dist/index.js --production"
   },
   "dependencies": {
     "express": "^5",
