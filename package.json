@@ -1,0 +1,33 @@
+{
+  "name": "service-pulse",
+  "private": true,
+  "scripts": {
+    "prestart": "node bootstrap.cjs",
+    "start": "npm run dev",
+    "dev": "concurrently -k \"tsx watch server/index.ts\" \"vite client\"",
+    "test": "tsc -p server && jest --runInBand --testMatch **/dist/*.test.js",
+    "build": "tsc -p server && tsc --noEmit && vite build client"
+  },
+  "dependencies": {
+    "express": "^5",
+    "lucide-react": "^0.577.0",
+    "react": "^19",
+    "react-dom": "^19",
+    "recharts": "^3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4",
+    "@types/express": "^5",
+    "@types/jest": "^30",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "concurrently": "^9",
+    "jest": "^30",
+    "prettier": "^3",
+    "tailwindcss": "^4",
+    "tsx": "^4",
+    "typescript": "^5.9",
+    "vite": "^7"
+  }
+}
